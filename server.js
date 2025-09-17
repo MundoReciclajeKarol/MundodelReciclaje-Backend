@@ -44,8 +44,8 @@ app.use(helmet({
 // Middleware CORS MEJORADO
 app.use(cors({
     origin: [
-        'http://localhost:3000',  // ← AGREGADO para desarrollo
-        'https://mundodel-reciclaje-deploy.vercel.app'
+        'http://localhost:3000',
+        /\.vercel\.app$/  // Acepta cualquier dominio .vercel.app
     ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
@@ -61,6 +61,25 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Middleware de base de datos (después del parsing JSON)
 app.use(databaseMiddleware);
+
+// Ruta raíz
+app.get('/', (req, res) => {
+    res.json({
+        message: 'API del Sistema de Reciclaje funcionando',
+        version: '1.0.0',
+        status: 'ok',
+        environment: process.env.NODE_ENV || 'development',
+        endpoints: {
+            health: '/api/health',
+            auth: '/api/auth',
+            materiales: '/api/materiales',
+            compras: '/api/compras',
+            ventas: '/api/ventas',
+            gastos: '/api/gastos',
+            reportes: '/api/reportes'
+        }
+    });
+});
 
 // RUTAS PÚBLICAS (sin autenticación)
 app.use('/api/auth', authRoutes);
