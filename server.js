@@ -45,6 +45,7 @@ app.use(helmet({
 app.use(cors({
     origin: [
         'http://localhost:3000',
+        'https://mundodel-reciclaje-deploy-alpha.vercel.app',  // Tu URL específica
         /\.vercel\.app$/  // Acepta cualquier dominio .vercel.app
     ],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
